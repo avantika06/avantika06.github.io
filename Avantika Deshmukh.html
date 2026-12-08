@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avantika Deshmukh</title>
+<meta name="claude:search" content="A single-page personal portfolio for an AI Engineer and Forward Deployed Engineer. Visitors read about her work on production voice agents, her personal projects, and what she enjoys about debugging and evaluating AI agents. Set like a reviewed document in a serif typeface on an off-white page, with short blue notes in the right margin.">
+<meta name="description" content="Avantika Deshmukh is an AI Engineer and Forward Deployed Engineer who builds AI systems that work beyond the demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   calm, precise, a little dry; her copy does the talking
+  IDEA    a well-written engineering doc that someone has reviewed carefully
+  PICTURE the margin notes: short, true asides beside the line they explain
+  COLOUR  paper, ink, graphite, one muted blue (plus its deep shade), hairline rules, mist bands
+  TYPE    Literata for reading, Public Sans only for nav, dates and small labels
+  LAYOUT  12 columns: text in 2-8, notes in 9-11; ledger for work; wide feature for SignalBrief
+*/
+:root{
+  color-scheme:light;
+  --paper:#FBFBF9; --ink:#22262B; --graphite:#5D6570; --blue:#3E6493; --rule:#E2E5E9; --mist:#EDF2F8; --deep:#2C4A70;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step-0:1.0625rem; --step-1:1.25rem; --step-2:1.75rem; --step-3:clamp(2.4rem, 5vw, 3.25rem);
+  --space:clamp(4.5rem, 9vw, 7.5rem);
+  --wrap:1160px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:2rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--step-0)/1.65 var(--serif);
+  font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+p{margin:0 0 1em}
+h1,h2,h3{font-weight:500;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:var(--step-2);margin-bottom:1.6rem}
+h3{font-size:var(--step-1)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.sans{font-family:var(--sans)}
+
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--paper);padding:.6rem 1rem;font:500 .9rem var(--sans);z-index:10}
+.skip:focus{top:1rem}
+
+/* grid */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.2vw,2rem)}
+.main{grid-column:2 / span 7}
+.wide{grid-column:2 / span 10}
+.margin{grid-column:9 / span 3}
+section.wrap{padding-top:var(--space)}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* index nav */
+.index{position:fixed;top:1.75rem;right:clamp(1.25rem,3vw,2.5rem);z-index:5;font:400 .875rem/1 var(--sans)}
+.index ol{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.index a{color:var(--graphite);text-decoration:none;display:flex;align-items:center;gap:.6rem;padding:.15rem 0}
+.index a::before{content:"";width:14px;height:1px;background:transparent;transition:background .2s,width .2s}
+.index a:hover{color:var(--ink)}
+.index a[aria-current="true"]{color:var(--ink)}
+.index a[aria-current="true"]::before{background:var(--blue);width:22px}
+
+/* margin notes: the signature */
+.annotated{display:contents}
+.mark{background-image:linear-gradient(rgba(62,100,147,.35),rgba(62,100,147,.35));background-size:100% 1px;
+  background-repeat:no-repeat;background-position:0 92%;transition:background-image .2s}
+.note{grid-column:9 / span 3;align-self:start;font:italic 400 .9375rem/1.5 var(--serif);color:var(--blue);
+  margin:.3rem 0 0;padding:.8rem 1rem;background:var(--mist);border-left:2px solid rgba(62,100,147,.35);border-radius:0 4px 4px 0;transition:border-color .2s}
+.hero-band .note,.band .note{background:var(--paper)}
+.annotated:has(.mark:hover) .note,.note:hover{border-left-color:var(--blue)}
+.annotated:has(.note:hover) .mark,.mark:hover{background-image:linear-gradient(var(--blue),var(--blue))}
+
+/* hero */
+.hero-band{background:var(--mist)}
+.hero{padding-top:clamp(6rem,16vh,10rem);padding-bottom:clamp(3.5rem,7vw,5.5rem)}
+.role{font:400 .9375rem/1.4 var(--sans);color:var(--graphite);margin-bottom:1.75rem}
+.hero h1{font-size:var(--step-3);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.lede{font-size:clamp(1.4rem,2.6vw,1.75rem);line-height:1.3;margin:.6rem 0 2rem;color:var(--ink);font-style:italic;font-weight:400}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.75rem;font:500 .9375rem/1 var(--sans);margin-top:2rem}
+.links a{padding:.5rem 0}
+
+/* about */
+.about p:first-of-type{font-size:var(--step-1);line-height:1.55}
+
+/* experience ledger */
+.ledger{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:9.5rem minmax(0,1fr);column-gap:2rem;padding:1.6rem 0;border-top:1px solid var(--rule)}
+.job:last-child{border-bottom:1px solid var(--rule)}
+.when{font:400 .875rem/1.6 var(--sans);color:var(--graphite);font-variant-numeric:tabular-nums;padding-top:.3rem}
+.job h3{margin-bottom:.15rem}
+.title{font:400 .9375rem/1.5 var(--sans);color:var(--graphite);margin-bottom:.75rem}
+.job p:last-child{margin-bottom:0}
+.job ul{margin:.25rem 0 0;padding-left:1.1rem}
+.job li{margin-bottom:.35rem}
+.job li::marker{color:var(--graphite)}
+
+/* projects */
+.feature{padding:2.25rem 0 0;border-top:1px solid var(--ink)}
+.feature h3{font-size:clamp(2rem,4vw,2.6rem);font-weight:500;letter-spacing:-.02em;margin-bottom:.4rem}
+.feature h3 a{color:var(--ink);text-decoration:none}
+.feature h3 a:hover{color:var(--blue)}
+.kicker{font:400 .875rem/1.5 var(--sans);color:var(--graphite);margin-bottom:1.25rem}
+.stack{font:400 .875rem/1.7 var(--sans);color:var(--graphite);margin-top:1.25rem}
+.minor{margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+.minor h3{margin-bottom:.35rem}
+.minor h3 a{color:var(--ink);text-decoration:none}
+.minor h3 a:hover{color:var(--blue)}
+.repo{font:500 .875rem/1 var(--sans);display:inline-block;padding:.5rem 0}
+
+/* enjoy band */
+.band{background:var(--mist);margin-top:var(--space);padding:var(--space) 0}
+.band section.wrap{padding-top:0}
+.band .main p{font-size:var(--step-1);line-height:1.6}
+.band .main p:first-of-type{font-size:clamp(1.45rem,2.4vw,1.7rem);line-height:1.35}
+.topics{font:400 .875rem/1.6 var(--sans);color:var(--graphite);margin-top:1.5rem}
+
+/* toolbox and education */
+.list{margin:0;display:grid;grid-template-columns:13rem minmax(0,1fr);column-gap:2rem}
+.list dt{font:400 .875rem/1.6 var(--sans);color:var(--graphite);padding:.9rem 0;border-top:1px solid var(--rule)}
+.list dd{margin:0;padding:.75rem 0;border-top:1px solid var(--rule)}
+.list dt:last-of-type,.list dd:last-of-type{border-bottom:1px solid var(--rule)}
+.list .small{font:400 .875rem/1.6 var(--sans);color:var(--graphite);display:block}
+
+/* personal */
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,4vw,3.5rem);row-gap:1.75rem}
+.life p{margin:0}
+.life p:nth-child(even){margin-top:2.75rem}
+.runin{font-style:italic;font-weight:500}
+.icon{width:1.6em;height:1.6em;vertical-align:-.42em;margin-right:.4em;fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.life p.coffee{grid-column:1 / -1;max-width:34rem;margin-top:.5rem;font-size:var(--step-1);line-height:1.55}
+
+/* contact */
+.contact-band{background:var(--deep);color:#fff;margin-top:var(--space)}
+.contact-band section.wrap{padding-top:var(--space)}
+.contact-band a{color:#fff}
+.contact-band :focus-visible{outline-color:#fff}
+.contact-band .reach li{border-color:rgba(255,255,255,.22)}
+.contact-band .reach span{color:rgba(255,255,255,.72)}
+.contact-band footer{color:rgba(255,255,255,.72)}
+.contact{padding-bottom:var(--space)}
+.contact p{font-size:var(--step-1);line-height:1.55;max-width:32rem}
+.reach{list-style:none;margin:1.75rem 0 0;padding:0;font:400 1rem/1.5 var(--sans)}
+.reach li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);padding:.6rem 0;border-top:1px solid var(--rule)}
+.reach li:last-child{border-bottom:1px solid var(--rule)}
+.reach span{color:var(--graphite);font-size:.875rem;padding-top:.1rem}
+.reach a{overflow-wrap:anywhere}
+footer{font:400 .8125rem/1.5 var(--sans);color:var(--graphite);padding:2rem 0 3rem}
+
+.r2{grid-row:2}
+.low{align-self:end;margin-bottom:4.2rem}
+.sb{grid-template-columns:repeat(10,minmax(0,1fr))}
+.sb-text{grid-column:1 / span 7}
+.sb-notes{grid-column:8 / span 3;display:grid;gap:1.5rem;align-content:start;padding-top:5.5rem}
+.sb-notes .note{grid-column:auto;margin:0}
+.life-wrap{grid-column:2 / span 8}
+.stack.tight{margin-top:0}
+/* keep the fixed index clear of the margin notes on mid-size screens */
+@media (min-width:861px) and (max-width:1299px){.wrap{padding-right:calc(clamp(1.25rem,3vw,2.5rem) + 9.5rem)}}
+.job .has-note:has(.mark:hover) .note{border-left-color:var(--blue)}
+.job .note.side{margin:-.4rem 0 1rem}
+@media (min-width:861px){
+  .job .has-note{position:relative}
+  .job .note.side{position:absolute;top:-.55rem;left:calc(100% + clamp(1rem,2.2vw,2rem));width:13.5rem;margin:0}
+}
+/* narrower screens: notes drop under their paragraph */
+@media (max-width:1100px){
+  .main,.wide{grid-column:1 / span 8}
+  .margin,.note{grid-column:9 / span 4}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .main,.wide,.margin,.note{grid-column:1}
+  .note{margin:-.25rem 0 1.4rem;padding:.7rem .9rem;border-left:2px solid var(--blue);max-width:34rem}
+  .index{position:static;padding:1.25rem clamp(1.25rem,4vw,2.5rem) 0;background:var(--mist)}
+  .index ol{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+  .index a{padding:.6rem 0}
+  .index a::before{display:none}
+  .index a[aria-current="true"]{color:var(--blue)}
+  .hero{padding-top:3.5rem}
+  .r2{grid-row:auto}.low{align-self:start;margin-bottom:1.4rem}
+  .sb{grid-template-columns:minmax(0,1fr)}
+  .sb-text,.sb-notes,.life-wrap{grid-column:1}
+  .sb-notes{padding-top:0;gap:1rem;margin-top:.5rem}
+  .sb-notes .note{margin:0}
+}
+@media (max-width:600px){
+  .job{grid-template-columns:minmax(0,1fr)}
+  .when{padding:0 0 .35rem}
+  .list{grid-template-columns:minmax(0,1fr)}
+  .list dt{padding:.9rem 0 0}
+  .list dd{border-top:0;padding:.2rem 0 .9rem}
+  .list dt:last-of-type{border-bottom:0}
+  .life{grid-template-columns:minmax(0,1fr)}
+  .life p:nth-child(even){margin-top:0}
+  .reach{font-size:.9375rem}
+  .reach li{grid-template-columns:5rem minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<nav class="index" aria-label="Sections">
+  <ol>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#toolbox">Toolbox</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</nav>
+
+<main id="content">
+  <div class="hero-band">
+  <header class="wrap hero">
+    <div class="grid">
+      <div class="main">
+        <p class="role">AI Engineer · Forward Deployed Engineer</p>
+        <h1>Hi, I'm Avantika.</h1>
+        <p class="lede">I build AI systems that work beyond the demo.</p>
+      </div>
+      <div class="annotated">
+        <p class="main">I like taking ideas from "could we build this?" to something people actually use. That means building the AI, connecting the pieces, getting it into production, and <span class="mark">figuring out what broke when real users show up</span>.</p>
+        <aside class="note">One way I do that: three eval experiments built from real production failures, with automated graders and LLM judges checking conversation handling, tool execution and response safety.</aside>
+      </div>
+      <div class="main links">
+        <a href="https://github.com/avantika06">GitHub</a>
+        <a href="https://www.linkedin.com/in/avantika-deshmukh/">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+  </div>
+
+  <section id="about" class="wrap about" aria-labelledby="about-h">
+    <div class="grid">
+      <div class="main">
+        <h2 id="about-h">A little about me</h2>
+        <p>I'm an AI Engineer who enjoys figuring things out, whether that's a new industry, an unfamiliar problem, or an agent that refuses to behave the way it's supposed to.</p>
+        <p>At EasyBee AI, I've worked on customer-facing voice agents, from understanding what a business needs to building the workflows and keeping them running in production.</p>
+        <p>I like building things from scratch, but I also enjoy the less glamorous parts of engineering: debugging, testing, and making sure things actually work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap" aria-labelledby="exp-h">
+    <div class="grid">
+      <h2 id="exp-h" class="main">Where I've worked</h2>
+      <ol class="ledger main" role="list">
+        <li class="job">
+          <div class="when"></div>
+          <div>
+            <h3>EasyBee AI</h3>
+            <p class="title">AI Engineer / Forward Deployed Engineer</p>
+            <div class="has-note">
+              <p>I built production voice agents for self-storage businesses, working directly with customers to understand what they needed. That meant building the workflows, connecting backend systems, and <span class="mark">figuring out what went wrong once real callers started using them</span>.</p>
+              <aside class="note side">A lot of callers were being transferred for things the agent should've been able to handle. We figured that out by going through real conversations, finding where things went wrong, and building the workflows that were missing. That helped cut human handoffs by 22%.</aside>
+            </div>
+            <ul>
+              <li>Deployed 3+ voice agents that could understand what callers needed, look up business information, and handle things like reservations, payments, and availability checks without a human operator.</li>
+              <li>Built a shared agent platform using LangGraph, PostgreSQL checkpointing, and S3 Vectors. Each business had its own data and configuration, but we didn't have to build a new agent from scratch every time.</li>
+              <li>Reworked how agents managed conversation state and moved between tasks, improving task completion by 35% and making it easier to handle changes in what callers needed.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Jun 2024 – Dec 2024</div>
+          <div>
+            <h3>Julius Education</h3>
+            <p class="title">Data &amp; ML Engineer Intern</p>
+            <p>Built LLM-powered career-guidance workflows on Gemini and GCP, and PySpark pipelines that processed skill data across 50K records.</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Jan 2021 – May 2023</div>
+          <div>
+            <h3>Global Trade Corporation</h3>
+            <p class="title">Data Analyst / ML Engineer</p>
+            <p>Built forecasting, anomaly-detection and backend systems for operations, including forecasting models shipped as Flask services on Docker and AWS.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap" aria-labelledby="proj-h">
+    <div class="grid">
+      <h2 id="proj-h" class="main">Things I've built</h2>
+      <article class="wide feature" aria-labelledby="sb-h">
+        <div class="grid sb">
+          <div class="sb-text">
+            <h3 id="sb-h"><a href="https://github.com/avantika06/Signalbrief">SignalBrief</a></h3>
+            <p class="kicker">An AI strategy agent · personal project</p>
+            <p>An AI strategy agent that takes a campaign idea and turns it into a research-backed brief. It uses RAG to pull in relevant knowledge, can research competitors, and supports follow-up questions instead of making you start over every time.</p>
+            <p>Under the hood it's a LangGraph graph with real routing. A planner sends each request down one of five paths (a research question, a brief with a competitor scan, a brief from the knowledge base, a question about the agent itself, or out of scope), then on to synthesis, a <span class="mark">grounding check</span> and publishing to Notion. The planner is keyword-based on purpose: an LLM planner added latency.</p>
+            <p>Retrieval runs on <span class="mark">Chroma</span>, over a small knowledge base of 12 strategy documents.</p>
+            <p class="stack">LangGraph · RAG · Chroma · FastAPI · React · Ollama or Gemini · Tavily · Notion API · LangSmith tracing · automated tests</p>
+            <a class="repo" href="https://github.com/avantika06/Signalbrief">View the repository</a>
+          </div>
+          <div class="sb-notes">
+            <aside class="note">Any claim it can't back with retrieved evidence gets labelled [Assumption].</aside>
+            <aside class="note">Chroma, because it runs in-process. Nobody trying it out has to install Docker.</aside>
+          </div>
+        </div>
+      </article>
+      <article class="main minor" aria-labelledby="yt-h">
+        <h3 id="yt-h"><a href="https://github.com/avantika06/YouTube-Transcript-Summary-Generator">YouTube Transcript Summary Generator</a></h3>
+        <p>A tool that turns YouTube videos into structured summaries. Paste a public link and get a TL;DR and key points: it pulls the audio with yt_dlp, transcribes it with Whisper, and summarizes it through LangChain and the OpenAI API.</p>
+        <p class="stack tight">Python · Whisper · LangChain · OpenAI API · Streamlit</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="band">
+    <section id="enjoy" class="wrap" aria-labelledby="enjoy-h">
+      <div class="grid">
+        <h2 id="enjoy-h" class="main">The part I really enjoy</h2>
+        <div class="main">
+          <p>Building an AI agent is fun. Figuring out why it fails? I might enjoy that even more.</p>
+          <p>I like going through traces, finding weird edge cases, writing evals, and understanding why something worked perfectly in testing but completely differently in production.</p>
+          <p>And I think evals are only going to become more important. As agents start doing more than just answering questions, we need better ways to know whether they're actually doing the right thing, <span class="mark">not just sounding convincing</span>.</p>
+          <p class="topics">Evaluations · Observability · Agent reliability · Debugging</p>
+        </div>
+        <aside class="note r2 low">At EasyBee that meant validating prices, unit sizes and facility details sentence by sentence before the agent said them out loud.</aside>
+      </div>
+    </section>
+  </div>
+
+  <section id="toolbox" class="wrap" aria-labelledby="tool-h">
+    <div class="grid">
+      <div class="main">
+        <h2 id="tool-h">Things I work with</h2>
+        <dl class="list">
+          <dt>AI and agents</dt><dd>LangGraph, LangChain, OpenAI, Gemini, RAG, LiveKit</dd>
+          <dt>Evaluation and observability</dt><dd>Langfuse, LangSmith, GitHub Actions, automated evaluations, regression testing</dd>
+          <dt>Backend and infrastructure</dt><dd>Python, FastAPI, PostgreSQL, AWS, Docker, GCP</dd>
+          <dt>Data and retrieval</dt><dd>Chroma, Pinecone, S3 Vectors, PySpark, AWS Glue</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="wrap" aria-labelledby="edu-h">
+    <div class="grid">
+      <div class="main">
+        <h2 id="edu-h">Education</h2>
+        <dl class="list">
+          <dt>May 2025</dt><dd>M.S. in Information Systems (Data Science)<span class="small">Binghamton University, SUNY</span></dd>
+          <dt>May 2023</dt><dd>B.E. in Information Technology<span class="small">Thadomal Shahani Engineering College, University of Mumbai</span></dd>
+          <dt>Certification</dt><dd>AWS Certified Machine Learning Engineer – Associate</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="life" class="wrap" aria-labelledby="life-h">
+    <div class="grid">
+      <div class="life-wrap">
+        <h2 id="life-h">When I'm not debugging something</h2>
+        <div class="life">
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="4" height="16" rx=".6"/><rect x="8.5" y="6.5" width="4" height="13.5" rx=".6"/><path d="M14.2 6.3l3.7-1 3.6 13.9-3.7 1z"/><path d="M3.5 7.5h4M8.5 9.5h4"/></svg><span class="runin">Books.</span> I love reading. Harry Potter is an all-time favorite, and yes, I'm always up for a conversation about Hogwarts.</p>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="9" cy="8.5" rx="4.8" ry="6.2" transform="rotate(-35 9 8.5)"/><path d="M7 4.6l5.3 7.6M5.3 7.8l5.4 7.3M5.6 11.6l6.1-4.3M7.9 14l5-3.6"/><path d="M12.6 13.6l5.2 6.6"/><circle cx="19.6" cy="9.4" r="1.6"/><path d="M18.4 8.3l-2.3-4.8h6.2l-1.5 4.7M19.2 7.8l0-4.3"/></svg><span class="runin">Sports.</span> I love playing sports, especially badminton. I'm also the kind of person who enjoys watching sports almost as much as playing them.</p>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V6.5l10-2.2V16"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 10l10-2.2"/></svg><span class="runin">Music and dancing.</span> There's usually music playing somewhere in my day. I love listening to music and watching dance performances. I literally have a T-shirt that says, &ldquo;My brain is 80% lyrics.&rdquo;</p>
+          <p class="coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-1 1.3 1 2.2 0 3.6M12 3.5c-1 1.3 1 2.2 0 3.6"/></svg><span class="runin">Coffee.</span> Slightly obsessed with coffee. Does caffeine sometimes make my nervous system question my life choices? Yes. Am I going to stop drinking it? Probably not.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact-band">
+  <section id="contact" class="wrap contact" aria-labelledby="contact-h">
+    <div class="grid">
+      <div class="main">
+        <h2 id="contact-h">Say hello</h2>
+        <p>I'm always happy to chat about AI, interesting engineering problems, or a really good cup of coffee.</p>
+        <ul class="reach">
+          <li><span>Email</span><a href="mailto:deshmukhavantika06@gmail.com">deshmukhavantika06@gmail.com</a></li>
+          <li><span>GitHub</span><a href="https://github.com/avantika06">github.com/avantika06</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/avantika-deshmukh/">linkedin.com/in/avantika-deshmukh</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<script>
+{
+  const links = [...document.querySelectorAll('.index a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let current = null;
+    targets.forEach((t, i) => { if (t && t.offsetTop <= y) current = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', i === current ? 'true' : 'false'));
+  };
+  window.addEventListener('scroll', mark, {passive: true});
+  window.addEventListener('resize', mark);
+  mark();
+}
+</script>
+</body>
+</html>
